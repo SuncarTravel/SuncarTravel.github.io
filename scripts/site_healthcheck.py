@@ -10,7 +10,7 @@ import json
 import re
 import sys
 import time
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import unquote
 from urllib.parse import urlencode, urlsplit
@@ -179,6 +179,25 @@ def check_flight_api_health():
     return f"HTTP {status}, servicio responde; no verifica búsquedas tarifarias"
 
 
+def check_msc_index_freshness():
+    """No aceptar un índice MSC antiguo como si tuviera precios actuales."""
+    path = Path(__file__).resolve().parents[1] / "assets/msc-public-index.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    raw = data.get("refreshedAt")
+    if not raw:
+        raise AssertionError("Falta la fecha refreshedAt del índice MSC")
+    stamp = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    if stamp.tzinfo is None:
+        raise AssertionError("La fecha refreshedAt no tiene zona horaria")
+    age = datetime.now(timezone.utc) - stamp.astimezone(timezone.utc)
+    if age < timedelta(0) or age > timedelta(days=7):
+        raise AssertionError(f"Índice MSC desactualizado: {raw} ({age.days} días); refrescar antes de publicar precios")
+    departures = len(data.get("departures", []))
+    if departures < 1000:
+        raise AssertionError(f"Índice MSC incompleto: {departures} salidas")
+    return f"{departures} salidas; actualizado {raw}"
+
+
 def run():
     config = Path(__file__).resolve().parents[1] / "assets/analytics-config.js"
     text = config.read_text(encoding="utf-8")
@@ -190,6 +209,7 @@ def run():
 
     record("Enlaces internos en el repositorio", check_local_links)
     record("Salud del API de vuelos", check_flight_api_health)
+    record("Vigencia del índice MSC", check_msc_index_freshness)
 
     for host in ("www.suncartravel.com", "suncartravel.com"):
         for provider, endpoint in (
