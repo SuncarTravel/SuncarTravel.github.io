@@ -10,6 +10,8 @@ on:
   schedule:
     # Lunes a las 8:15 a. m. en Santo Domingo (UTC-4).
     - cron: "15 12 * * 1"
+    # Ejecución de respaldo los martes, por si la del lunes falla o se retrasa.
+    - cron: "45 12 * * 2"
 
 permissions:
   contents: write
