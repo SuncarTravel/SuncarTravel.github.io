@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "msc-public-index.json"
 
-SOURCE_PAGE = "https://www.msccruisesusa.com/deals/cruise-from-199-plus-onboard-credit/all-itineraries?sort=relevance"
+SOURCE_PAGE = "https://www.msccruisesusa.com/search"
 SEARCH_PATH = "/api-search/1/indexes/*/queries"
 BASE_FILTER = "(noofAdults=2) AND (noofMinors=0) AND (noofJuniors=0) AND (prices.availability: true)"
 
