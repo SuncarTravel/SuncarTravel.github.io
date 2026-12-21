@@ -33,7 +33,7 @@ section{padding:54px 0}.soft{background:var(--soft)}h2{font-family:Georgia,serif
 footer{background:#031f35;color:#dcebf3;padding:28px 0;margin-top:20px}.wa{position:fixed;right:16px;bottom:16px;background:var(--green);color:#fff;border-radius:999px;padding:13px 17px;font-weight:950;box-shadow:0 12px 28px rgba(0,0,0,.18);z-index:40}
 @media(max-width:900px){.formgrid{grid-template-columns:repeat(2,1fr)}.field.wide{grid-column:span 2}.flight-top{grid-template-columns:1fr 1fr}.fare{grid-column:1/-1;text-align:left}.links{gap:10px;font-size:.85rem}.dropmenu{right:0;left:auto}}
 @media(max-width:620px){.top{display:none}nav{min-height:78px;align-items:flex-start;padding:8px 0;flex-direction:column}.brand{height:54px}.brand img{height:54px}.links{width:100%;overflow-x:auto;padding-bottom:8px}.hero{padding:42px 0}.formgrid{grid-template-columns:1fr}.field.wide{grid-column:auto}.flight-top{grid-template-columns:1fr}.fare{grid-column:auto}.searchbox{padding:18px}}
-</style><script src="assets/whatsapp-safe.js?v=20261007c"></script><meta name="theme-color" content="#07375c">
+</style><script src="assets/whatsapp-safe.js?v=20261221"></script><meta name="theme-color" content="#07375c">
 <meta property="og:title" content="Vuelos | Suncar Tours & Travel">
 <meta property="og:description" content="Busca vuelos y precios estimados con Suncar Tours & Travel y confirma tarifa, equipaje, disponibilidad y condiciones antes de emitir.">
 <meta property="og:type" content="website">
@@ -209,7 +209,7 @@ function manualMessage(){
 }
 function sendManual(){
   window.SuncarAnalytics?.track('whatsapp_click',{service:'vuelos',action:'busqueda_manual'});
-  window.open(SuncarWhatsApp.url('18093161070',manualMessage()),'_blank');
+  SuncarWhatsApp.open('18093161070',manualMessage());
 }
 document.getElementById('manualBtn').addEventListener('click',sendManual);
 document.getElementById('manualBtn2').addEventListener('click',sendManual);
@@ -257,7 +257,7 @@ function confirmFlight(r,d){
   );
 
   window.SuncarAnalytics?.track('whatsapp_click',{service:'vuelos',action:'confirmar_tarifa'});
-  window.open(SuncarWhatsApp.url('18093161070',lines.join('\n')),'_blank');
+  SuncarWhatsApp.open('18093161070',lines.join('\n'));
 }
 
 function renderResults(data,d){

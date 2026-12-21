@@ -30,7 +30,7 @@ section{padding:54px 0}.soft{background:var(--soft)}h2{font-family:Georgia,serif
 footer{background:#031f35;color:#dcebf3;padding:28px 0;margin-top:20px}.wa{position:fixed;right:16px;bottom:16px;background:var(--green);color:#fff;border-radius:999px;padding:13px 17px;font-weight:950;box-shadow:0 12px 28px rgba(0,0,0,.18)}
 @media(max-width:800px){.links{gap:10px;font-size:.85rem}.grid{grid-template-columns:1fr 1fr}.estimate-grid{grid-template-columns:1fr 1fr}.dropmenu{right:0;left:auto}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 @media(max-width:620px){.top{display:none}nav{min-height:78px;align-items:flex-start;padding:8px 0;flex-direction:column}.brand{height:54px}.brand img{height:54px}.links{width:100%;overflow-x:auto;padding-bottom:8px}.grid,.estimate-grid{grid-template-columns:1fr}.hero{padding:42px 0}}
-</style><script src="assets/whatsapp-safe.js?v=20261007c"></script><meta name="theme-color" content="#07375c">
+</style><script src="assets/whatsapp-safe.js?v=20261221"></script><meta name="theme-color" content="#07375c">
 <meta property="og:title" content="Seguro de viaje | Suncar Tours & Travel">
 <meta property="og:description" content="Compara y cotiza seguros y asistencia de viaje con Suncar Tours & Travel. Coberturas, estimados y confirmación personalizada.">
 <meta property="og:type" content="website">
@@ -327,7 +327,7 @@ form?.addEventListener('submit',e=>{
   lines.push('','Gracias.');
 
   window.SuncarAnalytics?.track('whatsapp_click',{service:'seguros',action:'solicitud'});
- window.open(SuncarWhatsApp.url('18093161070',lines.join('\n')),'_blank');
+ SuncarWhatsApp.open('18093161070',lines.join('\n'));
 });
 </script><script defer src="assets/msc-assistant-widget.js?v=20261027b"></script><script defer src="assets/site-shell.js?v=20261008c"></script>
 </body></html>

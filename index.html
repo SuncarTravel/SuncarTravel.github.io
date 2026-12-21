@@ -128,7 +128,7 @@ footer{background:#031f35;color:#dcebf3;padding:34px 0}.footer-grid{display:grid
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TravelAgency","name":"Suncar Tours & Travel","url":"https://www.suncartravel.com/","telephone":"+1-809-316-1070","email":"suncartravel@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Calle Trinitaria No. 5, San Carlos","addressLocality":"Santo Domingo","addressCountry":"DO"},"sameAs":["https://www.instagram.com/suncartravel/"]}</script>
-<script src="assets/whatsapp-safe.js?v=20261007c"></script><meta name="theme-color" content="#07375c">
+<script src="assets/whatsapp-safe.js?v=20261221"></script><meta name="theme-color" content="#07375c">
 <script src="assets/analytics-config.js?v=20261008b"></script>
 <script defer src="assets/analytics.js?v=20261008b"></script>
 </head>
@@ -597,7 +597,7 @@ function manualMessage(){
 }
 function sendManual(){
   window.SuncarAnalytics?.track('whatsapp_click',{service:'vuelos',action:'busqueda_manual'});
-  window.open(SuncarWhatsApp.url('18093161070',manualMessage()),'_blank');
+  SuncarWhatsApp.open('18093161070',manualMessage());
 }
 document.getElementById('manualBtn').addEventListener('click',sendManual);
 document.getElementById('manualBtn2').addEventListener('click',sendManual);
@@ -645,7 +645,7 @@ function confirmFlight(r,d){
   );
 
   window.SuncarAnalytics?.track('whatsapp_click',{service:'vuelos',action:'confirmar_tarifa'});
-  window.open(SuncarWhatsApp.url('18093161070',lines.join('\n')),'_blank');
+  SuncarWhatsApp.open('18093161070',lines.join('\n'));
 }
 
 function renderResults(data,d){
